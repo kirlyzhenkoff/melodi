@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Угадай мелодию — экран зрителей</title><link rel="stylesheet" href="style.css">
+<style>
+body{background:#000;overflow:hidden;height:100dvh;display:grid;place-items:center}
+.stage{width:min(100vw,177.7777778dvh);height:auto;max-height:100dvh}
+#waiting{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:#0965ce;color:#fff;z-index:2}
+#waiting p{color:#d8eaff;margin-top:10px}
+#displayControls{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;gap:6px;opacity:1;transition:opacity .2s}
+body.live #displayControls{opacity:0}
+body.live:hover #displayControls:hover,body.live #displayControls:focus-within{opacity:1}
+body.live #displayControls{padding:10px}
+body:fullscreen #displayControls{display:none}
+body:not(:fullscreen) #displayControls{opacity:1}
+#fullButton{background:#111b;color:white;border:1px solid #fff4;backdrop-filter:blur(8px)}
+</style></head>
+<body><main id="stage" class="stage" style="padding:0;margin:0;max-width:none"><img id="slide" alt="" hidden><div id="fallback" hidden><div id="extra"></div><h2 id="prompt"></h2><p id="artist"></p></div><span id="number" hidden></span><div id="waiting"><h1>Угадай мелодию</h1><p>Ожидание подключения пульта ведущей</p></div></main>
+<div id="displayControls"><button id="fullButton" onclick="fullscreen()">⛶ Во весь экран</button></div><script src="display.js"></script></body></html>
